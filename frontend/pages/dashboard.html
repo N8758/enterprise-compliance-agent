@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Enterprise Compliance Agent Dashboard"
+    >
+
+    <title>
+        Enterprise Compliance Agent | Dashboard
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../style.css"
+    >
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- =====================================================
+         APP LAYOUT
+    ====================================================== -->
+
+    <div class="app-layout">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+            <!-- BRAND -->
+
+            <div class="sidebar-brand">
+
+                <div class="brand-logo">
+                    EC
+                </div>
+
+                <div class="brand-text">
+
+                    <strong>
+                        Enterprise
+                    </strong>
+
+                    <span>
+                        Compliance Agent
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <nav
+                class="sidebar-nav"
+                aria-label="Main navigation"
+            >
+
+                <a
+                    href="./dashboard.html"
+                    class="nav-item active"
+                >
+
+                    <span class="nav-icon">
+                        ▦
+                    </span>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="./documents.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ◫
+                    </span>
+
+                    <span>
+                        Documents
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="./audit.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ◉
+                    </span>
+
+                    <span>
+                        Audit Logs
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="./tickets.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ⚠
+                    </span>
+
+                    <span>
+                        Compliance Tickets
+                    </span>
+
+                    <span
+                        id="ticketBadge"
+                        class="nav-badge hidden"
+                    >
+                        0
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <div class="security-status">
+
+                    <span class="status-dot"></span>
+
+                    <span>
+                        Governance Active
+                    </span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 TOPBAR
+            ================================================== -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        id="menuButton"
+                        class="icon-button mobile-menu"
+                        type="button"
+                        aria-label="Open menu"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+
+                        <h1>
+                            Governance Dashboard
+                        </h1>
+
+                        <p>
+                            Monitor enterprise AI activity and compliance
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <button
+                        id="refreshButton"
+                        class="btn btn-secondary"
+                        type="button"
+                    >
+                        ↻
+                        Refresh
+                    </button>
+
+
+                    <!-- USER -->
+
+                    <div
+                        class="user-menu"
+                        id="userMenu"
+                    >
+
+                        <div class="user-avatar">
+                            <span id="userInitials">
+                                U
+                            </span>
+                        </div>
+
+                        <div class="user-info">
+
+                            <strong
+                                id="userName"
+                            >
+                                User
+                            </strong>
+
+                            <span
+                                id="userRole"
+                            >
+                                USER
+                            </span>
+
+                        </div>
+
+                        <button
+                            id="logoutButton"
+                            class="logout-button"
+                            type="button"
+                        >
+                            Logout
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <section class="dashboard-content">
+
+
+                <!-- =================================================
+                     WELCOME
+                ================================================== -->
+
+                <div class="welcome-card">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            AI GOVERNANCE
+                        </span>
+
+                        <h2>
+                            Enterprise AI overview
+                        </h2>
+
+                        <p>
+                            Track document queries, compliance decisions,
+                            human escalations, model usage and cost.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-status">
+
+                        <span class="status-dot"></span>
+
+                        System operational
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     KPI CARDS
+                ================================================== -->
+
+                <div class="stats-grid">
+
+
+                    <!-- TOTAL REQUESTS -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Total Requests
+                            </span>
+
+                            <span class="stat-icon">
+                                ◌
+                            </span>
+
+                        </div>
+
+                        <strong
+                            id="totalRequests"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+                        <span class="stat-description">
+                            AI queries processed
+                        </span>
+
+                    </article>
+
+
+                    <!-- FLAGGED -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Flagged Requests
+                            </span>
+
+                            <span class="stat-icon warning">
+                                ⚠
+                            </span>
+
+                        </div>
+
+                        <strong
+                            id="flaggedRequests"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+                        <span class="stat-description">
+                            Compliance review required
+                        </span>
+
+                    </article>
+
+
+                    <!-- CONFIDENCE -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Avg. Confidence
+                            </span>
+
+                            <span class="stat-icon">
+                                ◈
+                            </span>
+
+                        </div>
+
+                        <strong
+                            id="averageConfidence"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+                        <span class="stat-description">
+                            Retrieval + generation confidence
+                        </span>
+
+                    </article>
+
+
+                    <!-- LATENCY -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Avg. Latency
+                            </span>
+
+                            <span class="stat-icon">
+                                ◷
+                            </span>
+
+                        </div>
+
+                        <strong
+                            id="averageLatency"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+                        <span class="stat-description">
+                            End-to-end response time
+                        </span>
+
+                    </article>
+
+
+                    <!-- COST -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Total Cost
+                            </span>
+
+                            <span class="stat-icon">
+                                $
+                            </span>
+
+                        </div>
+
+                        <strong
+                            id="totalCost"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+                        <span class="stat-description">
+                            Estimated LLM usage cost
+                        </span>
+
+                    </article>
+
+
+                    <!-- HUMAN REVIEW -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span class="stat-label">
+                                Human Review
+                            </span>
+
+                            <span class="stat-icon warning">
+                                ◉
+                            </span>
+
+                        </div>
+
+                        <strong
+                            id="humanReviewRequests"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+                        <span class="stat-description">
+                            Escalated for review
+                        </span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- =================================================
+                     TWO COLUMN SECTION
+                ================================================== -->
+
+                <div class="dashboard-grid">
+
+
+                    <!-- =================================================
+                         COMPLIANCE FLAGS
+                    ================================================== -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    GOVERNANCE
+                                </span>
+
+                                <h3>
+                                    Compliance Flags
+                                </h3>
+
+                            </div>
+
+                            <span
+                                id="flagPeriod"
+                                class="period-label"
+                            >
+                                Last 7 days
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="flagsContainer"
+                            class="flag-list"
+                        >
+
+                            <div class="loading-state">
+                                Loading compliance data...
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         AGENT PERFORMANCE
+                    ================================================== -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    AGENTS
+                                </span>
+
+                                <h3>
+                                    Agent Activity
+                                </h3>
+
+                            </div>
+
+                            <span
+                                id="agentPeriod"
+                                class="period-label"
+                            >
+                                Last 7 days
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="agentsContainer"
+                            class="agent-list"
+                        >
+
+                            <div class="loading-state">
+                                Loading agent data...
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =================================================
+                     RECENT AUDIT LOGS
+                ================================================== -->
+
+                <section class="panel audit-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                AUDIT TRAIL
+                            </span>
+
+                            <h3>
+                                Recent AI Activity
+                            </h3>
+
+                        </div>
+
+                        <a
+                            href="./audit.html"
+                            class="text-link"
+                        >
+                            View all →
+                        </a>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Request
+                                    </th>
+
+                                    <th>
+                                        Query
+                                    </th>
+
+                                    <th>
+                                        Model
+                                    </th>
+
+                                    <th>
+                                        Confidence
+                                    </th>
+
+                                    <th>
+                                        Flags
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                    <th>
+                                        Latency
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody
+                                id="auditTableBody"
+                            >
+
+                                <tr>
+
+                                    <td
+                                        colspan="7"
+                                        class="loading-cell"
+                                    >
+                                        Loading audit activity...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     SYSTEM STATUS
+                ================================================== -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                SYSTEM
+                            </span>
+
+                            <h3>
+                                Platform Health
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="health-grid">
+
+                        <div
+                            id="databaseHealth"
+                            class="health-card"
+                        >
+
+                            <span class="status-dot"></span>
+
+                            <div>
+
+                                <strong>
+                                    PostgreSQL
+                                </strong>
+
+                                <span>
+                                    Checking...
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="vectorHealth"
+                            class="health-card"
+                        >
+
+                            <span class="status-dot"></span>
+
+                            <div>
+
+                                <strong>
+                                    FAISS Vector Store
+                                </strong>
+
+                                <span>
+                                    Checking...
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="llmHealth"
+                            class="health-card"
+                        >
+
+                            <span class="status-dot"></span>
+
+                            <div>
+
+                                <strong>
+                                    LLM Provider
+                                </strong>
+
+                                <span>
+                                    Checking...
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="apiHealth"
+                            class="health-card"
+                        >
+
+                            <span class="status-dot"></span>
+
+                            <div>
+
+                                <strong>
+                                    FastAPI
+                                </strong>
+
+                                <span>
+                                    Checking...
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </section>
+
+
+            <!-- =================================================
+                 FOOTER
+            ================================================== -->
+
+            <footer class="app-footer">
+
+                <span>
+                    Enterprise Compliance Agent
+                </span>
+
+                <span>
+                    v1.0.0
+                </span>
+
+                <span>
+                    AI Governance Platform
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        // =====================================================
+        // CONFIGURATION
+        // =====================================================
+
+        const API_BASE_URL =
+            localStorage.getItem(
+                "apiBaseUrl"
+            ) ||
+            "http://localhost:8000";
+
+
+        // =====================================================
+        // AUTHENTICATION
+        // =====================================================
+
+        function getToken() {
+
+            return (
+                localStorage.getItem(
+                    "access_token"
+                ) ||
+                sessionStorage.getItem(
+                    "access_token"
+                )
+            );
+        }
+
+
+        function getCurrentUser() {
+
+            const raw =
+                localStorage.getItem(
+                    "user"
+                ) ||
+                sessionStorage.getItem(
+                    "user"
+                );
+
+            if (!raw) {
+
+                return null;
+            }
+
+            try {
+
+                return JSON.parse(
+                    raw
+                );
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    "Unable to parse user:",
+                    error
+                );
+
+                return null;
+            }
+        }
+
+
+        // =====================================================
+        // AUTH GUARD
+        // =====================================================
+
+        const token =
+            getToken();
+
+
+        if (!token) {
+
+            window.location.href =
+                "./login.html";
+
+        }
+
+
+        // =====================================================
+        // API REQUEST
+        // =====================================================
+
+        async function apiRequest(
+            endpoint,
+            options = {}
+        ) {
+
+            const currentToken =
+                getToken();
+
+            const headers = {
+
+                "Content-Type":
+                    "application/json",
+
+                ...(options.headers || {})
+
+            };
+
+
+            if (
+                currentToken
+            ) {
+
+                headers[
+                    "Authorization"
+                ] =
+                    `Bearer ${currentToken}`;
+            }
+
+
+            const response =
+                await fetch(
+                    `${API_BASE_URL}${endpoint}`,
+                    {
+                        ...options,
+                        headers
+                    }
+                );
+
+
+            if (
+                response.status === 401
+            ) {
+
+                logout();
+
+                throw new Error(
+                    "Your session has expired."
+                );
+            }
+
+
+            let data = {};
+
+            try {
+
+                data =
+                    await response.json();
+
+            } catch (
+                error
+            ) {
+
+                data = {};
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    data.detail ||
+                    data.message ||
+                    "API request failed."
+                );
+            }
+
+
+            return data;
+        }
+
+
+        // =====================================================
+        // USER INFORMATION
+        // =====================================================
+
+        function initializeUser() {
+
+            const user =
+                getCurrentUser();
+
+            if (!user) {
+
+                return;
+            }
+
+
+            const name =
+                user.full_name ||
+                user.email ||
+                "User";
+
+
+            document.getElementById(
+                "userName"
+            ).textContent =
+                name;
+
+
+            document.getElementById(
+                "userRole"
+            ).textContent =
+                user.role ||
+                "USER";
+
+
+            const initials =
+                name
+                    .split(
+                        " "
+                    )
+                    .filter(
+                        Boolean
+                    )
+                    .slice(
+                        0,
+                        2
+                    )
+                    .map(
+                        part =>
+                            part[0]
+                                .toUpperCase()
+                    )
+                    .join("");
+
+
+            document.getElementById(
+                "userInitials"
+            ).textContent =
+                initials ||
+                "U";
+        }
+
+
+        // =====================================================
+        // LOGOUT
+        // =====================================================
+
+        function logout() {
+
+            localStorage.removeItem(
+                "access_token"
+            );
+
+            localStorage.removeItem(
+                "user"
+            );
+
+            sessionStorage.removeItem(
+                "access_token"
+            );
+
+            sessionStorage.removeItem(
+                "user"
+            );
+
+            window.location.href =
+                "./login.html";
+        }
+
+
+        document.getElementById(
+            "logoutButton"
+        ).addEventListener(
+            "click",
+            logout
+        );
+
+
+        // =====================================================
+        // LOAD AUDIT SUMMARY
+        // =====================================================
+
+        async function loadAuditSummary() {
+
+            try {
+
+                const data =
+                    await apiRequest(
+                        "/audit-log/summary?days=7"
+                    );
+
+
+                document.getElementById(
+                    "totalRequests"
+                ).textContent =
+                    formatNumber(
+                        data.total_requests
+                    );
+
+
+                document.getElementById(
+                    "flaggedRequests"
+                ).textContent =
+                    formatNumber(
+                        data.flagged_requests
+                    );
+
+
+                document.getElementById(
+                    "averageConfidence"
+                ).textContent =
+                    formatPercentage(
+                        data.average_confidence
+                    );
+
+
+                document.getElementById(
+                    "averageLatency"
+                ).textContent =
+                    `${formatNumber(
+                        Math.round(
+                            data.average_latency_ms ||
+                            0
+                        )
+                    )} ms`;
+
+
+                document.getElementById(
+                    "totalCost"
+                ).textContent =
+                    formatCurrency(
+                        data.total_cost
+                    );
+
+
+                document.getElementById(
+                    "humanReviewRequests"
+                ).textContent =
+                    formatNumber(
+                        data.human_review_requests
+                    );
+
+
+                renderFlags(
+                    data.flags_by_type ||
+                    {}
+                );
+
+
+                renderAgents(
+                    data.agents_by_execution ||
+                    {}
+                );
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    "Audit summary error:",
+                    error
+                );
+
+                setText(
+                    "totalRequests",
+                    "—"
+                );
+
+                setText(
+                    "flaggedRequests",
+                    "—"
+                );
+
+                setText(
+                    "averageConfidence",
+                    "—"
+                );
+
+                setText(
+                    "averageLatency",
+                    "—"
+                );
+
+                setText(
+                    "totalCost",
+                    "—"
+                );
+
+                setText(
+                    "humanReviewRequests",
+                    "—"
+                );
+
+
+                document.getElementById(
+                    "flagsContainer"
+                ).innerHTML = `
+                    <div class="empty-state">
+                        Unable to load compliance data.
+                    </div>
+                `;
+
+
+                document.getElementById(
+                    "agentsContainer"
+                ).innerHTML = `
+                    <div class="empty-state">
+                        Unable to load agent data.
+                    </div>
+                `;
+            }
+        }
+
+
+        // =====================================================
+        // LOAD FLAGS
+        // =====================================================
+
+        async function loadFlagSummary() {
+
+            try {
+
+                const data =
+                    await apiRequest(
+                        "/audit-log/flags?days=7"
+                    );
+
+
+                renderFlags(
+                    data.flags ||
+                    {}
+                );
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    "Flag summary error:",
+                    error
+                );
+            }
+        }
+
+
+        function renderFlags(
+            flags
+        ) {
+
+            const container =
+                document.getElementById(
+                    "flagsContainer"
+                );
+
+
+            const entries =
+                Object.entries(
+                    flags || {}
+                )
+                .sort(
+                    (
+                        a,
+                        b
+                    ) =>
+                        b[1] - a[1]
+                );
+
+
+            if (
+                entries.length === 0
+            ) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <span class="empty-icon">✓</span>
+                        <strong>No compliance flags</strong>
+                        <p>
+                            No governance violations were detected
+                            during this period.
+                        </p>
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            const maximum =
+                Math.max(
+                    ...entries.map(
+                        item =>
+                            Number(
+                                item[1]
+                            )
+                    ),
+                    1
+                );
+
+
+            container.innerHTML =
+                entries
+                    .slice(
+                        0,
+                        6
+                    )
+                    .map(
+                        (
+                            [
+                                flag,
+                                count
+                            ]
+                        ) => {
+
+                            const percentage =
+                                (
+                                    Number(
+                                        count
+                                    )
+                                    /
+                                    maximum
+                                )
+                                * 100;
+
+
+                            return `
+                                <div class="flag-item">
+
+                                    <div class="flag-item-header">
+
+                                        <span class="flag-name">
+                                            ${escapeHtml(
+                                                flag
+                                            )}
+                                        </span>
+
+                                        <strong>
+                                            ${formatNumber(
+                                                count
+                                            )}
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="progress-bar">
+
+                                        <div
+                                            class="progress-fill"
+                                            style="width: ${percentage}%"
+                                        ></div>
+
+                                    </div>
+
+                                </div>
+                            `;
+                        }
+                    )
+                    .join("");
+        }
+
+
+        // =====================================================
+        // LOAD AGENTS
+        // =====================================================
+
+        async function loadAgentPerformance() {
+
+            try {
+
+                const data =
+                    await apiRequest(
+                        "/audit-log/agents?days=7"
+                    );
+
+
+                renderAgents(
+                    data.agents ||
+                    {}
+                );
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    "Agent performance error:",
+                    error
+                );
+            }
+        }
+
+
+        function renderAgents(
+            agents
+        ) {
+
+            const container =
+                document.getElementById(
+                    "agentsContainer"
+                );
+
+
+            const entries =
+                Object.entries(
+                    agents || {}
+                )
+                .sort(
+                    (
+                        a,
+                        b
+                    ) =>
+                        b[1] - a[1]
+                );
+
+
+            if (
+                entries.length === 0
+            ) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        No agent activity recorded.
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            container.innerHTML =
+                entries
+                    .map(
+                        (
+                            [
+                                agent,
+                                count
+                            ]
+                        ) => {
+
+                            return `
+                                <div class="agent-item">
+
+                                    <div class="agent-info">
+
+                                        <span class="agent-icon">
+                                            AI
+                                        </span>
+
+                                        <div>
+
+                                            <strong>
+                                                ${escapeHtml(
+                                                    formatAgentName(
+                                                        agent
+                                                    )
+                                                )}
+                                            </strong>
+
+                                            <span>
+                                                Agent execution
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <strong class="agent-count">
+                                        ${formatNumber(
+                                            count
+                                        )}
+                                    </strong>
+
+                                </div>
+                            `;
+                        }
+                    )
+                    .join("");
+        }
+
+
+        // =====================================================
+        // LOAD RECENT AUDIT LOGS
+        // =====================================================
+
+        async function loadRecentAuditLogs() {
+
+            const tableBody =
+                document.getElementById(
+                    "auditTableBody"
+                );
+
+
+            try {
+
+                const data =
+                    await apiRequest(
+                        "/audit-log?page=1&page_size=8"
+                    );
+
+
+                const logs =
+                    data.items ||
+                    data.logs ||
+                    [];
+
+
+                if (
+                    logs.length === 0
+                ) {
+
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td
+                                colspan="7"
+                                class="empty-cell"
+                            >
+                                No audit activity found.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+
+                tableBody.innerHTML =
+                    logs
+                        .map(
+                            log =>
+                                createAuditRow(
+                                    log
+                                )
+                        )
+                        .join("");
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    "Audit logs error:",
+                    error
+                );
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td
+                            colspan="7"
+                            class="empty-cell"
+                        >
+                            Unable to load audit activity.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+
+        function createAuditRow(
+            log
+        ) {
+
+            const requestId =
+                log.request_id ||
+                "—";
+
+
+            const shortRequestId =
+                requestId.length > 12
+                    ? `${requestId.substring(
+                        0,
+                        8
+                    )}...`
+                    : requestId;
+
+
+            const query =
+                log.query ||
+                "—";
+
+
+            const model =
+                log.model_used ||
+                "—";
+
+
+            const confidence =
+                formatPercentage(
+                    log.confidence_score
+                );
+
+
+            const flags =
+                log.compliance_flags ||
+                [];
+
+
+            const action =
+                log.action_taken ||
+                "NONE";
+
+
+            const latency =
+                `${formatNumber(
+                    log.latency_ms ||
+                    0
+                )} ms`;
+
+
+            let flagHtml =
+                `<span class="badge badge-success">
+                    Clean
+                </span>`;
+
+
+            if (
+                flags.length > 0
+            ) {
+
+                flagHtml =
+                    flags
+                        .slice(
+                            0,
+                            2
+                        )
+                        .map(
+                            flag =>
+                                `<span class="badge badge-warning">
+                                    ${escapeHtml(
+                                        flag
+                                    )}
+                                </span>`
+                        )
+                        .join("");
+            }
+
+
+            return `
+                <tr>
+
+                    <td>
+                        <code>
+                            ${escapeHtml(
+                                shortRequestId
+                            )}
+                        </code>
+                    </td>
+
+                    <td
+                        class="query-cell"
+                        title="${escapeHtml(
+                            query
+                        )}"
+                    >
+                        ${escapeHtml(
+                            truncate(
+                                query,
+                                55
+                            )
+                        )}
+                    </td>
+
+                    <td>
+                        <span class="model-name">
+                            ${escapeHtml(
+                                model
+                            )}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span
+                            class="${confidenceClass(
+                                log.confidence_score
+                            )}"
+                        >
+                            ${confidence}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="badge-group">
+                            ${flagHtml}
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="action-label">
+                            ${escapeHtml(
+                                formatAgentName(
+                                    action
+                                )
+                            )}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            latency
+                        )}
+                    </td>
+
+                </tr>
+            `;
+        }
+
+
+        // =====================================================
+        // LOAD HEALTH
+        // =====================================================
+
+        async function loadHealth() {
+
+            try {
+
+                const data =
+                    await apiRequest(
+                        "/health/ready"
+                    );
+
+
+                const checks =
+                    data.checks ||
+                    {};
+
+
+                updateHealthCard(
+                    "databaseHealth",
+                    checks.database
+                );
+
+
+                updateHealthCard(
+                    "vectorHealth",
+                    checks.vector_store
+                );
+
+
+                updateHealthCard(
+                    "llmHealth",
+                    checks.llm
+                );
+
+
+                updateHealthCard(
+                    "apiHealth",
+                    {
+                        status:
+                            "healthy"
+                    }
+                );
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    "Health check error:",
+                    error
+                );
+
+
+                updateHealthCard(
+                    "apiHealth",
+                    {
+                        status:
+                            "unhealthy"
+                    }
+                );
+            }
+        }
+
+
+        function updateHealthCard(
+            elementId,
+            health
+        ) {
+
+            const card =
+                document.getElementById(
+                    elementId
+                );
+
+
+            if (!card) {
+
+                return;
+            }
+
+
+            const dot =
+                card.querySelector(
+                    ".status-dot"
+                );
+
+
+            const statusText =
+                card.querySelector(
+                    "span:last-child"
+                );
+
+
+            const status =
+                health &&
+                health.status
+                    ? health.status
+                    : "unknown";
+
+
+            if (
+                status ===
+                "healthy" ||
+                status ===
+                "configured"
+            ) {
+
+                card.classList.add(
+                    "healthy"
+                );
+
+                card.classList.remove(
+                    "unhealthy"
+                );
+
+                if (
+                    dot
+                ) {
+
+                    dot.classList.add(
+                        "online"
+                    );
+                }
+
+                if (
+                    statusText
+                ) {
+
+                    statusText.textContent =
+                        status ===
+                        "configured"
+                            ? "Configured"
+                            : "Operational";
+                }
+
+            } else {
+
+                card.classList.add(
+                    "unhealthy"
+                );
+
+                card.classList.remove(
+                    "healthy"
+                );
+
+                if (
+                    dot
+                ) {
+
+                    dot.classList.remove(
+                        "online"
+                    );
+                }
+
+                if (
+                    statusText
+                ) {
+
+                    statusText.textContent =
+                        status ===
+                        "unconfigured"
+                            ? "Not configured"
+                            : "Unavailable";
+                }
+            }
+        }
+
+
+        // =====================================================
+        // REFRESH
+        // =====================================================
+
+        async function refreshDashboard() {
+
+            const button =
+                document.getElementById(
+                    "refreshButton"
+                );
+
+
+            button.disabled =
+                true;
+
+            button.textContent =
+                "↻ Refreshing...";
+
+
+            try {
+
+                await Promise.all(
+                    [
+                        loadAuditSummary(),
+                        loadRecentAuditLogs(),
+                        loadHealth(),
+                        loadFlagSummary(),
+                        loadAgentPerformance()
+                    ]
+                );
+
+            } finally {
+
+                button.disabled =
+                    false;
+
+                button.textContent =
+                    "↻ Refresh";
+            }
+        }
+
+
+        document.getElementById(
+            "refreshButton"
+        ).addEventListener(
+            "click",
+            refreshDashboard
+        );
+
+
+        // =====================================================
+        // MOBILE MENU
+        // =====================================================
+
+        const menuButton =
+            document.getElementById(
+                "menuButton"
+            );
+
+        const sidebar =
+            document.getElementById(
+                "sidebar"
+            );
+
+
+        if (
+            menuButton &&
+            sidebar
+        ) {
+
+            menuButton.addEventListener(
+                "click",
+                function () {
+
+                    sidebar.classList.toggle(
+                        "open"
+                    );
+
+                }
+            );
+        }
+
+
+        // =====================================================
+        // HELPERS
+        // =====================================================
+
+        function setText(
+            id,
+            value
+        ) {
+
+            const element =
+                document.getElementById(
+                    id
+                );
+
+            if (
+                element
+            ) {
+
+                element.textContent =
+                    value;
+            }
+        }
+
+
+        function formatNumber(
+            value
+        ) {
+
+            const number =
+                Number(
+                    value || 0
+                );
+
+
+            return new Intl.NumberFormat(
+                "en-IN"
+            ).format(
+                number
+            );
+        }
+
+
+        function formatCurrency(
+            value
+        ) {
+
+            const number =
+                Number(
+                    value || 0
+                );
+
+
+            return `$${number.toFixed(
+                4
+            )}`;
+        }
+
+
+        function formatPercentage(
+            value
+        ) {
+
+            let number =
+                Number(
+                    value || 0
+                );
+
+
+            // Support both:
+            // 0.85
+            // 85
+
+            if (
+                number <= 1
+            ) {
+
+                number *= 100;
+            }
+
+
+            return `${number.toFixed(
+                1
+            )}%`;
+        }
+
+
+        function confidenceClass(
+            value
+        ) {
+
+            const confidence =
+                Number(
+                    value || 0
+                );
+
+
+            const normalized =
+                confidence <= 1
+                    ? confidence
+                    : confidence / 100;
+
+
+            if (
+                normalized >= 0.8
+            ) {
+
+                return "confidence-high";
+
+            }
+
+
+            if (
+                normalized >= 0.5
+            ) {
+
+                return "confidence-medium";
+            }
+
+
+            return "confidence-low";
+        }
+
+
+        function formatAgentName(
+            value
+        ) {
+
+            if (!value) {
+
+                return "Unknown";
+            }
+
+
+            return String(
+                value
+            )
+                .replace(
+                    /_/g,
+                    " "
+                )
+                .replace(
+                    /\b\w/g,
+                    char =>
+                        char.toUpperCase()
+                );
+        }
+
+
+        function truncate(
+            text,
+            length
+        ) {
+
+            const value =
+                String(
+                    text ||
+                    ""
+                );
+
+
+            if (
+                value.length <=
+                length
+            ) {
+
+                return value;
+            }
+
+
+            return (
+                value.substring(
+                    0,
+                    length
+                ) +
+                "..."
+            );
+        }
+
+
+        function escapeHtml(
+            value
+        ) {
+
+            return String(
+                value ||
+                ""
+            )
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+        }
+
+
+        // =====================================================
+        // INITIALIZE
+        // =====================================================
+
+        initializeUser();
+
+        refreshDashboard();
+
+    </script>
+
+</body>
+
+</html>

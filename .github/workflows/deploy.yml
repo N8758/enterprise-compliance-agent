@@ -1,0 +1,190 @@
+name: Deploy Enterprise Compliance Agent
+
+on:
+
+  workflow_dispatch:
+
+  push:
+    tags:
+      - "v*.*.*"
+
+
+# ============================================================
+# Permissions
+# ============================================================
+
+permissions:
+  contents: read
+  packages: write
+
+
+# ============================================================
+# Variables
+# ============================================================
+
+env:
+
+  IMAGE_NAME: ghcr.io/${{ github.repository }}
+
+
+# ============================================================
+# BUILD AND PUSH
+# ============================================================
+
+jobs:
+
+  build-and-push:
+
+    name: Build and Push Docker Image
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # ------------------------------------------------------
+      # Checkout
+      # ------------------------------------------------------
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+
+      # ------------------------------------------------------
+      # Docker Buildx
+      # ------------------------------------------------------
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+
+      # ------------------------------------------------------
+      # Login to GHCR
+      # ------------------------------------------------------
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+
+      # ------------------------------------------------------
+      # Docker metadata
+      # ------------------------------------------------------
+
+      - name: Generate Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+
+        with:
+
+          images: ${{ env.IMAGE_NAME }}
+
+          tags: |
+            type=ref,event=tag
+            type=sha
+
+
+      # ------------------------------------------------------
+      # Build and push
+      # ------------------------------------------------------
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+
+        with:
+
+          context: .
+
+          file: ./Dockerfile
+
+          push: true
+
+          tags: ${{ steps.meta.outputs.tags }}
+
+          labels: ${{ steps.meta.outputs.labels }}
+
+          cache-from: type=gha
+
+          cache-to: type=gha,mode=max
+
+
+# ============================================================
+# DEPLOY TO SERVER
+# ============================================================
+
+  deploy:
+
+    name: Deploy to Server
+
+    needs:
+      - build-and-push
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # ------------------------------------------------------
+      # SSH deployment
+      # ------------------------------------------------------
+
+      - name: Deploy application
+        uses: appleboy/ssh-action@v1.2.0
+
+        with:
+
+          host: ${{ secrets.DEPLOY_HOST }}
+
+          username: ${{ secrets.DEPLOY_USER }}
+
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+          port: ${{ secrets.DEPLOY_PORT }}
+
+          script: |
+
+            set -e
+
+            echo "========================================"
+            echo "Starting Enterprise Compliance deployment"
+            echo "========================================"
+
+            cd ${{ secrets.DEPLOY_PATH }}
+
+            echo "Pulling latest repository changes..."
+
+            git pull origin main
+
+            echo "Logging into GitHub Container Registry..."
+
+            echo "${{ secrets.GHCR_TOKEN }}" | \
+              docker login ghcr.io \
+              -u "${{ secrets.GHCR_USERNAME }}" \
+              --password-stdin
+
+            echo "Pulling latest image..."
+
+            docker pull \
+              ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
+
+            echo "Stopping previous containers..."
+
+            docker compose down
+
+            echo "Starting new containers..."
+
+            docker compose up -d
+
+            echo "Removing unused Docker images..."
+
+            docker image prune -f
+
+            echo "Checking running containers..."
+
+            docker compose ps
+
+            echo "========================================"
+            echo "Deployment completed"
+            echo "========================================"

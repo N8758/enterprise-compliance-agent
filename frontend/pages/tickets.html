@@ -1,0 +1,3178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Enterprise Compliance Agent - Compliance Tickets"
+    >
+
+    <title>
+        Enterprise Compliance Agent | Tickets
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../style.css"
+    >
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<div class="app-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <!-- BRAND -->
+
+        <div class="sidebar-brand">
+
+            <div class="brand-logo">
+                EC
+            </div>
+
+            <div class="brand-text">
+
+                <strong>
+                    Enterprise
+                </strong>
+
+                <span>
+                    Compliance Agent
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav
+            class="sidebar-nav"
+            aria-label="Main navigation"
+        >
+
+            <a
+                href="./dashboard.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▦
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="./documents.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ◫
+                </span>
+
+                <span>
+                    Documents
+                </span>
+
+            </a>
+
+
+            <a
+                href="./audit.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ◉
+                </span>
+
+                <span>
+                    Audit Logs
+                </span>
+
+            </a>
+
+
+            <a
+                href="./tickets.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ⚠
+                </span>
+
+                <span>
+                    Compliance Tickets
+                </span>
+
+                <span
+                    id="ticketBadge"
+                    class="nav-badge hidden"
+                >
+                    0
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <div class="security-status">
+
+                <span class="status-dot"></span>
+
+                <span>
+                    Governance Active
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    id="menuButton"
+                    class="icon-button mobile-menu"
+                    type="button"
+                    aria-label="Open menu"
+                >
+                    ☰
+                </button>
+
+                <div>
+
+                    <h1>
+                        Compliance Tickets
+                    </h1>
+
+                    <p>
+                        Manage AI governance escalations and human review
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    id="refreshButton"
+                    class="btn btn-secondary"
+                    type="button"
+                >
+                    ↻ Refresh
+                </button>
+
+
+                <!-- USER -->
+
+                <div class="user-menu">
+
+                    <div class="user-avatar">
+
+                        <span id="userInitials">
+                            U
+                        </span>
+
+                    </div>
+
+
+                    <div class="user-info">
+
+                        <strong id="userName">
+                            User
+                        </strong>
+
+                        <span id="userRole">
+                            USER
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        id="logoutButton"
+                        class="logout-button"
+                        type="button"
+                    >
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <section class="dashboard-content">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <div class="page-header-row">
+
+                <div>
+
+                    <span class="eyebrow">
+                        HUMAN OVERSIGHT
+                    </span>
+
+                    <h2>
+                        Compliance & Escalation Tickets
+                    </h2>
+
+                    <p>
+                        Review issues detected by the compliance
+                        verifier and action agent.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="createTicketButton"
+                    class="btn btn-primary"
+                    type="button"
+                >
+                    + Create Ticket
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- OPEN -->
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            Open Tickets
+                        </span>
+
+                        <span class="stat-icon warning">
+                            ⚠
+                        </span>
+
+                    </div>
+
+                    <strong
+                        id="openTickets"
+                        class="stat-value"
+                    >
+                        —
+                    </strong>
+
+                    <span class="stat-description">
+                        Require attention
+                    </span>
+
+                </article>
+
+
+                <!-- IN REVIEW -->
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            In Review
+                        </span>
+
+                        <span class="stat-icon">
+                            ◉
+                        </span>
+
+                    </div>
+
+                    <strong
+                        id="reviewTickets"
+                        class="stat-value"
+                    >
+                        —
+                    </strong>
+
+                    <span class="stat-description">
+                        Being reviewed
+                    </span>
+
+                </article>
+
+
+                <!-- RESOLVED -->
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            Resolved
+                        </span>
+
+                        <span class="stat-icon">
+                            ✓
+                        </span>
+
+                    </div>
+
+                    <strong
+                        id="resolvedTickets"
+                        class="stat-value"
+                    >
+                        —
+                    </strong>
+
+                    <span class="stat-description">
+                        Completed reviews
+                    </span>
+
+                </article>
+
+
+                <!-- HIGH PRIORITY -->
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            High Priority
+                        </span>
+
+                        <span class="stat-icon warning">
+                            !
+                        </span>
+
+                    </div>
+
+                    <strong
+                        id="highPriorityTickets"
+                        class="stat-value"
+                    >
+                        —
+                    </strong>
+
+                    <span class="stat-description">
+                        Immediate attention
+                    </span>
+
+                </article>
+
+
+                <!-- TOTAL -->
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            Total Tickets
+                        </span>
+
+                        <span class="stat-icon">
+                            #
+                        </span>
+
+                    </div>
+
+                    <strong
+                        id="totalTickets"
+                        class="stat-value"
+                    >
+                        —
+                    </strong>
+
+                    <span class="stat-description">
+                        All compliance tickets
+                    </span>
+
+                </article>
+
+            </div>
+
+
+            <!-- =================================================
+                 FILTERS
+            ================================================== -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            TICKET MANAGEMENT
+                        </span>
+
+                        <h3>
+                            Filter Tickets
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="document-toolbar">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="search-wrapper">
+
+                        <span class="search-icon">
+                            ⌕
+                        </span>
+
+                        <input
+                            id="searchInput"
+                            type="search"
+                            placeholder="Search ticket, query or request ID..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <select
+                        id="statusFilter"
+                        class="select-input"
+                    >
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="open">
+                            Open
+                        </option>
+
+                        <option value="in_review">
+                            In Review
+                        </option>
+
+                        <option value="resolved">
+                            Resolved
+                        </option>
+
+                        <option value="closed">
+                            Closed
+                        </option>
+
+                    </select>
+
+
+                    <!-- PRIORITY -->
+
+                    <select
+                        id="priorityFilter"
+                        class="select-input"
+                    >
+
+                        <option value="">
+                            All Priority
+                        </option>
+
+                        <option value="critical">
+                            Critical
+                        </option>
+
+                        <option value="high">
+                            High
+                        </option>
+
+                        <option value="medium">
+                            Medium
+                        </option>
+
+                        <option value="low">
+                            Low
+                        </option>
+
+                    </select>
+
+
+                    <!-- TYPE -->
+
+                    <select
+                        id="typeFilter"
+                        class="select-input"
+                    >
+
+                        <option value="">
+                            All Types
+                        </option>
+
+                        <option value="PII_DETECTED">
+                            PII Detected
+                        </option>
+
+                        <option value="HIGH_RISK_CLAUSE">
+                            High Risk Clause
+                        </option>
+
+                        <option value="LOW_CONFIDENCE">
+                            Low Confidence
+                        </option>
+
+                        <option value="POLICY_VIOLATION">
+                            Policy Violation
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 TICKETS TABLE
+            ================================================== -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            ESCALATION QUEUE
+                        </span>
+
+                        <h3>
+                            Compliance Tickets
+                        </h3>
+
+                    </div>
+
+                    <span
+                        id="ticketCount"
+                        class="period-label"
+                    >
+                        0 tickets
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Ticket
+                                </th>
+
+                                <th>
+                                    Issue
+                                </th>
+
+                                <th>
+                                    Priority
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Request ID
+                                </th>
+
+                                <th>
+                                    Assigned To
+                                </th>
+
+                                <th>
+                                    Created
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="ticketsTableBody"
+                        >
+
+                            <tr>
+
+                                <td
+                                    colspan="8"
+                                    class="loading-cell"
+                                >
+                                    Loading compliance tickets...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+
+                <div class="pagination">
+
+                    <button
+                        id="previousPage"
+                        class="btn btn-secondary"
+                        type="button"
+                        disabled
+                    >
+                        ← Previous
+                    </button>
+
+
+                    <span id="paginationInfo">
+                        Page 1
+                    </span>
+
+
+                    <button
+                        id="nextPage"
+                        class="btn btn-secondary"
+                        type="button"
+                        disabled
+                    >
+                        Next →
+                    </button>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="app-footer">
+
+            <span>
+                Enterprise Compliance Agent
+            </span>
+
+            <span>
+                Human-in-the-loop governance
+            </span>
+
+            <span>
+                v1.0.0
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     TICKET DETAIL MODAL
+====================================================== -->
+
+<div
+    id="ticketModal"
+    class="modal hidden"
+>
+
+    <div class="modal-overlay"></div>
+
+
+    <div class="modal-card modal-large">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    COMPLIANCE REVIEW
+                </span>
+
+                <h3>
+                    Ticket Details
+                </h3>
+
+            </div>
+
+
+            <button
+                id="closeTicketModal"
+                class="modal-close"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- DETAILS -->
+
+        <div
+            id="ticketDetailContent"
+            class="audit-detail-content"
+        >
+
+            Loading...
+
+        </div>
+
+
+        <!-- STATUS ACTIONS -->
+
+        <div class="modal-actions">
+
+
+            <select
+                id="ticketStatusUpdate"
+                class="select-input"
+            >
+
+                <option value="open">
+                    Open
+                </option>
+
+                <option value="in_review">
+                    In Review
+                </option>
+
+                <option value="resolved">
+                    Resolved
+                </option>
+
+                <option value="closed">
+                    Closed
+                </option>
+
+            </select>
+
+
+            <button
+                id="updateTicketButton"
+                class="btn btn-primary"
+                type="button"
+            >
+                Update Status
+            </button>
+
+
+            <button
+                id="closeTicketButton"
+                class="btn btn-secondary"
+                type="button"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CREATE TICKET MODAL
+====================================================== -->
+
+<div
+    id="createTicketModal"
+    class="modal hidden"
+>
+
+    <div class="modal-overlay"></div>
+
+
+    <div class="modal-card">
+
+
+        <div class="modal-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    HUMAN REVIEW
+                </span>
+
+                <h3>
+                    Create Compliance Ticket
+                </h3>
+
+            </div>
+
+
+            <button
+                id="closeCreateModal"
+                class="modal-close"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            id="createTicketMessage"
+            class="form-message hidden"
+        ></div>
+
+
+        <form
+            id="createTicketForm"
+        >
+
+
+            <!-- TITLE -->
+
+            <div class="form-group">
+
+                <label
+                    for="ticketTitle"
+                >
+                    Ticket Title
+                </label>
+
+                <input
+                    id="ticketTitle"
+                    type="text"
+                    placeholder="Enter ticket title"
+                    required
+                >
+
+            </div>
+
+
+            <!-- TYPE -->
+
+            <div class="form-group">
+
+                <label
+                    for="ticketType"
+                >
+                    Compliance Type
+                </label>
+
+                <select
+                    id="ticketType"
+                    class="select-input"
+                    required
+                >
+
+                    <option value="">
+                        Select issue type
+                    </option>
+
+                    <option value="PII_DETECTED">
+                        PII Detected
+                    </option>
+
+                    <option value="HIGH_RISK_CLAUSE">
+                        High Risk Clause
+                    </option>
+
+                    <option value="LOW_CONFIDENCE">
+                        Low Confidence
+                    </option>
+
+                    <option value="POLICY_VIOLATION">
+                        Policy Violation
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PRIORITY -->
+
+            <div class="form-group">
+
+                <label
+                    for="ticketPriority"
+                >
+                    Priority
+                </label>
+
+                <select
+                    id="ticketPriority"
+                    class="select-input"
+                    required
+                >
+
+                    <option value="">
+                        Select priority
+                    </option>
+
+                    <option value="critical">
+                        Critical
+                    </option>
+
+                    <option value="high">
+                        High
+                    </option>
+
+                    <option value="medium">
+                        Medium
+                    </option>
+
+                    <option value="low">
+                        Low
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- REQUEST ID -->
+
+            <div class="form-group">
+
+                <label
+                    for="ticketRequestId"
+                >
+                    Request ID
+                </label>
+
+                <input
+                    id="ticketRequestId"
+                    type="text"
+                    placeholder="Optional request ID"
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label
+                    for="ticketDescription"
+                >
+                    Description
+                </label>
+
+                <textarea
+                    id="ticketDescription"
+                    rows="5"
+                    placeholder="Describe the compliance issue..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- ASSIGNMENT -->
+
+            <div class="form-group">
+
+                <label
+                    for="ticketAssignee"
+                >
+                    Assign To
+                </label>
+
+                <input
+                    id="ticketAssignee"
+                    type="text"
+                    placeholder="Compliance team / reviewer"
+                >
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelCreateTicket"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="submit"
+                    id="submitCreateTicket"
+                    class="btn btn-primary"
+                >
+                    Create Ticket
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // =====================================================
+    // CONFIGURATION
+    // =====================================================
+
+    const API_BASE_URL =
+        localStorage.getItem(
+            "apiBaseUrl"
+        ) ||
+        "http://localhost:8000";
+
+
+    // =====================================================
+    // AUTHENTICATION
+    // =====================================================
+
+    function getToken() {
+
+        return (
+            localStorage.getItem(
+                "access_token"
+            ) ||
+            sessionStorage.getItem(
+                "access_token"
+            )
+        );
+    }
+
+
+    function getUser() {
+
+        const raw =
+            localStorage.getItem(
+                "user"
+            ) ||
+            sessionStorage.getItem(
+                "user"
+            );
+
+
+        if (!raw) {
+
+            return null;
+        }
+
+
+        try {
+
+            return JSON.parse(
+                raw
+            );
+
+        } catch {
+
+            return null;
+        }
+    }
+
+
+    if (!getToken()) {
+
+        window.location.href =
+            "./login.html";
+    }
+
+
+    // =====================================================
+    // API REQUEST
+    // =====================================================
+
+    async function apiRequest(
+        endpoint,
+        options = {}
+    ) {
+
+        const token =
+            getToken();
+
+
+        const headers = {
+
+            "Content-Type":
+                "application/json",
+
+            ...(options.headers || {})
+
+        };
+
+
+        if (token) {
+
+            headers[
+                "Authorization"
+            ] =
+                `Bearer ${token}`;
+        }
+
+
+        const response =
+            await fetch(
+                `${API_BASE_URL}${endpoint}`,
+                {
+                    ...options,
+                    headers
+                }
+            );
+
+
+        if (
+            response.status === 401
+        ) {
+
+            logout();
+
+            throw new Error(
+                "Session expired."
+            );
+        }
+
+
+        let data = {};
+
+        try {
+
+            data =
+                await response.json();
+
+        } catch {
+
+            data = {};
+        }
+
+
+        if (
+            !response.ok
+        ) {
+
+            throw new Error(
+                data.detail ||
+                data.message ||
+                "Request failed."
+            );
+        }
+
+
+        return data;
+    }
+
+
+    // =====================================================
+    // USER
+    // =====================================================
+
+    function initializeUser() {
+
+        const user =
+            getUser();
+
+
+        if (!user) {
+
+            return;
+        }
+
+
+        const name =
+            user.full_name ||
+            user.email ||
+            "User";
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            name;
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            user.role ||
+            "USER";
+
+
+        const initials =
+            name
+                .split(" ")
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(
+                    item =>
+                        item[0]
+                            .toUpperCase()
+                )
+                .join("");
+
+
+        document.getElementById(
+            "userInitials"
+        ).textContent =
+            initials ||
+            "U";
+    }
+
+
+    // =====================================================
+    // LOGOUT
+    // =====================================================
+
+    function logout() {
+
+        localStorage.removeItem(
+            "access_token"
+        );
+
+        localStorage.removeItem(
+            "user"
+        );
+
+        sessionStorage.removeItem(
+            "access_token"
+        );
+
+        sessionStorage.removeItem(
+            "user"
+        );
+
+
+        window.location.href =
+            "./login.html";
+    }
+
+
+    document.getElementById(
+        "logoutButton"
+    ).addEventListener(
+        "click",
+        logout
+    );
+
+
+    // =====================================================
+    // PAGINATION
+    // =====================================================
+
+    let currentPage = 1;
+
+    const pageSize = 20;
+
+    let totalPages = 1;
+
+
+    // =====================================================
+    // CURRENT TICKET
+    // =====================================================
+
+    let selectedTicketId =
+        null;
+
+
+    // =====================================================
+    // LOAD TICKETS
+    // =====================================================
+
+    async function loadTickets() {
+
+        const tableBody =
+            document.getElementById(
+                "ticketsTableBody"
+            );
+
+
+        tableBody.innerHTML = `
+            <tr>
+                <td
+                    colspan="8"
+                    class="loading-cell"
+                >
+                    Loading compliance tickets...
+                </td>
+            </tr>
+        `;
+
+
+        const search =
+            document.getElementById(
+                "searchInput"
+            ).value.trim();
+
+
+        const status =
+            document.getElementById(
+                "statusFilter"
+            ).value;
+
+
+        const priority =
+            document.getElementById(
+                "priorityFilter"
+            ).value;
+
+
+        const type =
+            document.getElementById(
+                "typeFilter"
+            ).value;
+
+
+        const params =
+            new URLSearchParams();
+
+
+        params.set(
+            "page",
+            currentPage
+        );
+
+
+        params.set(
+            "page_size",
+            pageSize
+        );
+
+
+        if (search) {
+
+            params.set(
+                "search",
+                search
+            );
+        }
+
+
+        if (status) {
+
+            params.set(
+                "status",
+                status
+            );
+        }
+
+
+        if (priority) {
+
+            params.set(
+                "priority",
+                priority
+            );
+        }
+
+
+        if (type) {
+
+            params.set(
+                "ticket_type",
+                type
+            );
+        }
+
+
+        try {
+
+            const data =
+                await apiRequest(
+                    `/tickets?${params.toString()}`
+                );
+
+
+            const tickets =
+                data.items ||
+                data.tickets ||
+                [];
+
+
+            const total =
+                Number(
+                    data.total ||
+                    tickets.length
+                );
+
+
+            totalPages =
+                Number(
+                    data.total_pages ||
+                    Math.max(
+                        1,
+                        Math.ceil(
+                            total /
+                            pageSize
+                        )
+                    )
+                );
+
+
+            renderTickets(
+                tickets
+            );
+
+
+            updatePagination(
+                total
+            );
+
+
+        } catch (
+            error
+        ) {
+
+            console.error(
+                "Ticket loading error:",
+                error
+            );
+
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td
+                        colspan="8"
+                        class="empty-cell"
+                    >
+                        Unable to load tickets.
+                        ${escapeHtml(
+                            error.message
+                        )}
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+
+    // =====================================================
+    // RENDER TICKETS
+    // =====================================================
+
+    function renderTickets(
+        tickets
+    ) {
+
+        const tableBody =
+            document.getElementById(
+                "ticketsTableBody"
+            );
+
+
+        if (
+            tickets.length === 0
+        ) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td
+                        colspan="8"
+                        class="empty-cell"
+                    >
+
+                        <div class="empty-state">
+
+                            <span class="empty-icon">
+                                ✓
+                            </span>
+
+                            <strong>
+                                No compliance tickets
+                            </strong>
+
+                            <p>
+                                There are currently no tickets
+                                matching your filters.
+                            </p>
+
+                        </div>
+
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        tableBody.innerHTML =
+            tickets
+                .map(
+                    ticket =>
+                        createTicketRow(
+                            ticket
+                        )
+                )
+                .join("");
+    }
+
+
+    function createTicketRow(
+        ticket
+    ) {
+
+        const id =
+            ticket.ticket_id ||
+            ticket.id ||
+            "";
+
+
+        const title =
+            ticket.title ||
+            ticket.subject ||
+            "Compliance Review";
+
+
+        const type =
+            ticket.ticket_type ||
+            ticket.type ||
+            ticket.compliance_type ||
+            "UNKNOWN";
+
+
+        const priority =
+            (
+                ticket.priority ||
+                "medium"
+            ).toLowerCase();
+
+
+        const status =
+            (
+                ticket.status ||
+                "open"
+            ).toLowerCase();
+
+
+        const requestId =
+            ticket.request_id ||
+            "—";
+
+
+        const assignee =
+            ticket.assigned_to ||
+            ticket.assignee ||
+            "Unassigned";
+
+
+        const createdAt =
+            ticket.created_at ||
+            ticket.timestamp;
+
+
+        return `
+            <tr>
+
+                <!-- TICKET -->
+
+                <td>
+
+                    <button
+                        type="button"
+                        class="request-id-button"
+                        onclick="viewTicket('${escapeJs(
+                            id
+                        )}')"
+                    >
+                        ${escapeHtml(
+                            truncate(
+                                title,
+                                30
+                            )
+                        )}
+                    </button>
+
+                    <small class="table-subtext">
+                        #${escapeHtml(
+                            String(
+                                id
+                            ).substring(
+                                0,
+                                12
+                            )
+                        )}
+                    </small>
+
+                </td>
+
+
+                <!-- ISSUE -->
+
+                <td>
+
+                    <span class="badge badge-warning">
+                        ${escapeHtml(
+                            formatLabel(
+                                type
+                            )
+                        )}
+                    </span>
+
+                </td>
+
+
+                <!-- PRIORITY -->
+
+                <td>
+
+                    ${getPriorityBadge(
+                        priority
+                    )}
+
+                </td>
+
+
+                <!-- STATUS -->
+
+                <td>
+
+                    ${getStatusBadge(
+                        status
+                    )}
+
+                </td>
+
+
+                <!-- REQUEST -->
+
+                <td>
+
+                    <code>
+                        ${escapeHtml(
+                            truncate(
+                                requestId,
+                                18
+                            )
+                        )}
+                    </code>
+
+                </td>
+
+
+                <!-- ASSIGNEE -->
+
+                <td>
+
+                    ${escapeHtml(
+                        truncate(
+                            assignee,
+                            22
+                        )
+                    )}
+
+                </td>
+
+
+                <!-- CREATED -->
+
+                <td>
+
+                    ${formatDateTime(
+                        createdAt
+                    )}
+
+                </td>
+
+
+                <!-- ACTIONS -->
+
+                <td>
+
+                    <div class="table-actions">
+
+                        <button
+                            type="button"
+                            class="table-action"
+                            onclick="viewTicket('${escapeJs(
+                                id
+                            )}')"
+                        >
+                            View
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+        `;
+    }
+
+
+    // =====================================================
+    // LOAD TICKET SUMMARY
+    // =====================================================
+
+    async function loadTicketSummary() {
+
+        try {
+
+            const data =
+                await apiRequest(
+                    "/tickets/summary"
+                );
+
+
+            document.getElementById(
+                "openTickets"
+            ).textContent =
+                formatNumber(
+                    data.open_tickets ??
+                    data.open ??
+                    0
+                );
+
+
+            document.getElementById(
+                "reviewTickets"
+            ).textContent =
+                formatNumber(
+                    data.in_review ??
+                    data.review_tickets ??
+                    0
+                );
+
+
+            document.getElementById(
+                "resolvedTickets"
+            ).textContent =
+                formatNumber(
+                    data.resolved_tickets ??
+                    data.resolved ??
+                    0
+                );
+
+
+            document.getElementById(
+                "highPriorityTickets"
+            ).textContent =
+                formatNumber(
+                    data.high_priority ??
+                    data.high_priority_tickets ??
+                    0
+                );
+
+
+            document.getElementById(
+                "totalTickets"
+            ).textContent =
+                formatNumber(
+                    data.total_tickets ??
+                    data.total ??
+                    0
+                );
+
+
+            updateTicketBadge(
+                data.open_tickets ??
+                data.open ??
+                0
+            );
+
+
+        } catch (
+            error
+        ) {
+
+            console.error(
+                "Ticket summary error:",
+                error
+            );
+        }
+    }
+
+
+    // =====================================================
+    // TICKET BADGE
+    // =====================================================
+
+    function updateTicketBadge(
+        count
+    ) {
+
+        const badge =
+            document.getElementById(
+                "ticketBadge"
+            );
+
+
+        const number =
+            Number(
+                count ||
+                0
+            );
+
+
+        if (
+            number <= 0
+        ) {
+
+            badge.classList.add(
+                "hidden"
+            );
+
+            return;
+        }
+
+
+        badge.classList.remove(
+            "hidden"
+        );
+
+
+        badge.textContent =
+            number > 99
+                ? "99+"
+                : number;
+    }
+
+
+    // =====================================================
+    // VIEW TICKET
+    // =====================================================
+
+    async function viewTicket(
+        ticketId
+    ) {
+
+        if (!ticketId) {
+
+            return;
+        }
+
+
+        selectedTicketId =
+            ticketId;
+
+
+        const modal =
+            document.getElementById(
+                "ticketModal"
+            );
+
+
+        const content =
+            document.getElementById(
+                "ticketDetailContent"
+            );
+
+
+        modal.classList.remove(
+            "hidden"
+        );
+
+
+        content.innerHTML = `
+            <div class="loading-state">
+                Loading ticket details...
+            </div>
+        `;
+
+
+        try {
+
+            const data =
+                await apiRequest(
+                    `/tickets/${encodeURIComponent(
+                        ticketId
+                    )}`
+                );
+
+
+            const ticket =
+                data.ticket ||
+                data;
+
+
+            document.getElementById(
+                "ticketStatusUpdate"
+            ).value =
+                ticket.status ||
+                "open";
+
+
+            content.innerHTML =
+                renderTicketDetail(
+                    ticket
+                );
+
+
+        } catch (
+            error
+        ) {
+
+            content.innerHTML = `
+                <div class="empty-state">
+
+                    <strong>
+                        Unable to load ticket
+                    </strong>
+
+                    <p>
+                        ${escapeHtml(
+                            error.message
+                        )}
+                    </p>
+
+                </div>
+            `;
+        }
+    }
+
+
+    // =====================================================
+    // RENDER TICKET DETAIL
+    // =====================================================
+
+    function renderTicketDetail(
+        ticket
+    ) {
+
+        const flags =
+            ticket.compliance_flags ||
+            ticket.flags ||
+            [];
+
+
+        const sources =
+            ticket.retrieved_sources ||
+            ticket.sources ||
+            [];
+
+
+        return `
+
+            <div class="detail-grid">
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Ticket ID
+                    </span>
+
+                    <strong>
+                        ${escapeHtml(
+                            ticket.ticket_id ||
+                            ticket.id ||
+                            "—"
+                        )}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong>
+                        ${escapeHtml(
+                            formatLabel(
+                                ticket.status ||
+                                "open"
+                            )
+                        )}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Priority
+                    </span>
+
+                    <strong>
+                        ${escapeHtml(
+                            formatLabel(
+                                ticket.priority ||
+                                "medium"
+                            )
+                        )}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Compliance Type
+                    </span>
+
+                    <strong>
+                        ${escapeHtml(
+                            formatLabel(
+                                ticket.ticket_type ||
+                                ticket.type ||
+                                "Unknown"
+                            )
+                        )}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Request ID
+                    </span>
+
+                    <strong>
+                        ${escapeHtml(
+                            ticket.request_id ||
+                            "—"
+                        )}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Assigned To
+                    </span>
+
+                    <strong>
+                        ${escapeHtml(
+                            ticket.assigned_to ||
+                            ticket.assignee ||
+                            "Unassigned"
+                        )}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- TITLE -->
+
+            <div class="detail-section">
+
+                <h4>
+                    Issue
+                </h4>
+
+                <div class="detail-code">
+
+                    ${escapeHtml(
+                        ticket.title ||
+                        ticket.subject ||
+                        "Compliance Review"
+                    )}
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="detail-section">
+
+                <h4>
+                    Description
+                </h4>
+
+                <div class="detail-code">
+
+                    ${escapeHtml(
+                        ticket.description ||
+                        "No description provided."
+                    )}
+
+                </div>
+
+            </div>
+
+
+            <!-- FLAGS -->
+
+            <div class="detail-section">
+
+                <h4>
+                    Compliance Flags
+                </h4>
+
+                <div class="badge-group">
+
+                    ${
+                        flags.length
+                            ? flags
+                                .map(
+                                    flag =>
+                                        `
+                                        <span class="badge badge-warning">
+                                            ${escapeHtml(
+                                                flag
+                                            )}
+                                        </span>
+                                        `
+                                )
+                                .join("")
+                            : `
+                                <span class="badge badge-success">
+                                    No flags
+                                </span>
+                            `
+                    }
+
+                </div>
+
+            </div>
+
+
+            <!-- SOURCES -->
+
+            <div class="detail-section">
+
+                <h4>
+                    Retrieved Sources
+                </h4>
+
+                <div class="detail-list">
+
+                    ${
+                        sources.length
+                            ? sources
+                                .map(
+                                    source =>
+                                        `
+                                        <div>
+                                            ${escapeHtml(
+                                                typeof source === "string"
+                                                    ? source
+                                                    : JSON.stringify(
+                                                        source
+                                                    )
+                                            )}
+                                        </div>
+                                        `
+                                )
+                                .join("")
+                            : `
+                                <div>
+                                    No sources recorded.
+                                </div>
+                            `
+                    }
+
+                </div>
+
+            </div>
+
+
+            <!-- ESCALATION -->
+
+            <div class="detail-section">
+
+                <h4>
+                    Escalation / Recommended Action
+                </h4>
+
+                <div class="detail-code">
+
+                    ${escapeHtml(
+                        ticket.escalation_reason ||
+                        ticket.recommended_action ||
+                        ticket.action ||
+                        "Human review required."
+                    )}
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            ${
+                ticket.escalation_email ||
+                ticket.email_draft
+                    ? `
+                        <div class="detail-section">
+
+                            <h4>
+                                Escalation Email Draft
+                            </h4>
+
+                            <div class="detail-code">
+
+                                ${escapeHtml(
+                                    ticket.escalation_email ||
+                                    ticket.email_draft
+                                )}
+
+                            </div>
+
+                        </div>
+                    `
+                    : ""
+            }
+
+        `;
+    }
+
+
+    // =====================================================
+    // UPDATE TICKET STATUS
+    // =====================================================
+
+    document.getElementById(
+        "updateTicketButton"
+    ).addEventListener(
+        "click",
+        async function () {
+
+            if (!selectedTicketId) {
+
+                return;
+            }
+
+
+            const status =
+                document.getElementById(
+                    "ticketStatusUpdate"
+                ).value;
+
+
+            const button =
+                document.getElementById(
+                    "updateTicketButton"
+                );
+
+
+            button.disabled =
+                true;
+
+            button.textContent =
+                "Updating...";
+
+
+            try {
+
+                await apiRequest(
+                    `/tickets/${encodeURIComponent(
+                        selectedTicketId
+                    )}`,
+                    {
+                        method: "PATCH",
+
+                        body: JSON.stringify({
+                            status
+                        })
+                    }
+                );
+
+
+                alert(
+                    "Ticket status updated successfully."
+                );
+
+
+                closeTicketModal();
+
+
+                await Promise.all(
+                    [
+                        loadTickets(),
+                        loadTicketSummary()
+                    ]
+                );
+
+
+            } catch (
+                error
+            ) {
+
+                alert(
+                    error.message ||
+                    "Unable to update ticket."
+                );
+
+            } finally {
+
+                button.disabled =
+                    false;
+
+                button.textContent =
+                    "Update Status";
+            }
+        }
+    );
+
+
+    // =====================================================
+    // CREATE TICKET
+    // =====================================================
+
+    document.getElementById(
+        "createTicketButton"
+    ).addEventListener(
+        "click",
+        function () {
+
+            document.getElementById(
+                "createTicketModal"
+            ).classList.remove(
+                "hidden"
+            );
+        }
+    );
+
+
+    document.getElementById(
+        "closeCreateModal"
+    ).addEventListener(
+        "click",
+        closeCreateTicketModal
+    );
+
+
+    document.getElementById(
+        "cancelCreateTicket"
+    ).addEventListener(
+        "click",
+        closeCreateTicketModal
+    );
+
+
+    function closeCreateTicketModal() {
+
+        document.getElementById(
+            "createTicketModal"
+        ).classList.add(
+            "hidden"
+        );
+
+
+        document.getElementById(
+            "createTicketForm"
+        ).reset();
+
+
+        hideCreateMessage();
+    }
+
+
+    // =====================================================
+    // CREATE TICKET FORM
+    // =====================================================
+
+    document.getElementById(
+        "createTicketForm"
+    ).addEventListener(
+        "submit",
+        async function (
+            event
+        ) {
+
+            event.preventDefault();
+
+
+            const title =
+                document.getElementById(
+                    "ticketTitle"
+                ).value.trim();
+
+
+            const type =
+                document.getElementById(
+                    "ticketType"
+                ).value;
+
+
+            const priority =
+                document.getElementById(
+                    "ticketPriority"
+                ).value;
+
+
+            const requestId =
+                document.getElementById(
+                    "ticketRequestId"
+                ).value.trim();
+
+
+            const description =
+                document.getElementById(
+                    "ticketDescription"
+                ).value.trim();
+
+
+            const assignee =
+                document.getElementById(
+                    "ticketAssignee"
+                ).value.trim();
+
+
+            if (
+                !title ||
+                !type ||
+                !priority ||
+                !description
+            ) {
+
+                showCreateMessage(
+                    "Please complete all required fields.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            const button =
+                document.getElementById(
+                    "submitCreateTicket"
+                );
+
+
+            button.disabled =
+                true;
+
+            button.textContent =
+                "Creating...";
+
+
+            try {
+
+                await apiRequest(
+                    "/tickets",
+                    {
+                        method: "POST",
+
+                        body: JSON.stringify({
+
+                            title,
+
+                            ticket_type:
+                                type,
+
+                            priority,
+
+                            request_id:
+                                requestId ||
+                                null,
+
+                            description,
+
+                            assigned_to:
+                                assignee ||
+                                null,
+
+                            status:
+                                "open"
+
+                        })
+                    }
+                );
+
+
+                showCreateMessage(
+                    "Compliance ticket created successfully.",
+                    "success"
+                );
+
+
+                setTimeout(
+                    async function () {
+
+                        closeCreateTicketModal();
+
+
+                        await Promise.all(
+                            [
+                                loadTickets(),
+                                loadTicketSummary()
+                            ]
+                        );
+
+                    },
+                    800
+                );
+
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    "Create ticket error:",
+                    error
+                );
+
+
+                showCreateMessage(
+                    error.message ||
+                    "Unable to create ticket.",
+                    "error"
+                );
+
+
+            } finally {
+
+                button.disabled =
+                    false;
+
+                button.textContent =
+                    "Create Ticket";
+            }
+        }
+    );
+
+
+    // =====================================================
+    // CREATE MESSAGE
+    // =====================================================
+
+    function showCreateMessage(
+        message,
+        type
+    ) {
+
+        const element =
+            document.getElementById(
+                "createTicketMessage"
+            );
+
+
+        element.textContent =
+            message;
+
+
+        element.className =
+            `form-message ${type}`;
+    }
+
+
+    function hideCreateMessage() {
+
+        const element =
+            document.getElementById(
+                "createTicketMessage"
+            );
+
+
+        element.textContent =
+            "";
+
+
+        element.className =
+            "form-message hidden";
+    }
+
+
+    // =====================================================
+    // CLOSE DETAIL MODAL
+    // =====================================================
+
+    document.getElementById(
+        "closeTicketModal"
+    ).addEventListener(
+        "click",
+        closeTicketModal
+    );
+
+
+    document.querySelector(
+        "#ticketModal .modal-overlay"
+    ).addEventListener(
+        "click",
+        closeTicketModal
+    );
+
+
+    function closeTicketModal() {
+
+        document.getElementById(
+            "ticketModal"
+        ).classList.add(
+            "hidden"
+        );
+
+
+        selectedTicketId =
+            null;
+    }
+
+
+    // =====================================================
+    // FILTERS
+    // =====================================================
+
+    let searchTimer;
+
+
+    document.getElementById(
+        "searchInput"
+    ).addEventListener(
+        "input",
+        function () {
+
+            clearTimeout(
+                searchTimer
+            );
+
+
+            searchTimer =
+                setTimeout(
+                    function () {
+
+                        currentPage =
+                            1;
+
+                        loadTickets();
+
+                    },
+                    400
+                );
+        }
+    );
+
+
+    document.getElementById(
+        "statusFilter"
+    ).addEventListener(
+        "change",
+        function () {
+
+            currentPage =
+                1;
+
+            loadTickets();
+
+        }
+    );
+
+
+    document.getElementById(
+        "priorityFilter"
+    ).addEventListener(
+        "change",
+        function () {
+
+            currentPage =
+                1;
+
+            loadTickets();
+
+        }
+    );
+
+
+    document.getElementById(
+        "typeFilter"
+    ).addEventListener(
+        "change",
+        function () {
+
+            currentPage =
+                1;
+
+            loadTickets();
+
+        }
+    );
+
+
+    // =====================================================
+    // PAGINATION
+    // =====================================================
+
+    function updatePagination(
+        total
+    ) {
+
+        document.getElementById(
+            "ticketCount"
+        ).textContent =
+            `${formatNumber(
+                total
+            )} ticket${
+                total === 1
+                    ? ""
+                    : "s"
+            }`;
+
+
+        document.getElementById(
+            "paginationInfo"
+        ).textContent =
+            `Page ${
+                currentPage
+            } of ${
+                totalPages
+            }`;
+
+
+        document.getElementById(
+            "previousPage"
+        ).disabled =
+            currentPage <= 1;
+
+
+        document.getElementById(
+            "nextPage"
+        ).disabled =
+            currentPage >=
+            totalPages;
+    }
+
+
+    document.getElementById(
+        "previousPage"
+    ).addEventListener(
+        "click",
+        function () {
+
+            if (
+                currentPage >
+                1
+            ) {
+
+                currentPage--;
+
+                loadTickets();
+            }
+        }
+    );
+
+
+    document.getElementById(
+        "nextPage"
+    ).addEventListener(
+        "click",
+        function () {
+
+            if (
+                currentPage <
+                totalPages
+            ) {
+
+                currentPage++;
+
+                loadTickets();
+            }
+        }
+    );
+
+
+    // =====================================================
+    // REFRESH
+    // =====================================================
+
+    document.getElementById(
+        "refreshButton"
+    ).addEventListener(
+        "click",
+        async function () {
+
+            await Promise.all(
+                [
+                    loadTickets(),
+                    loadTicketSummary()
+                ]
+            );
+        }
+    );
+
+
+    // =====================================================
+    // MOBILE MENU
+    // =====================================================
+
+    document.getElementById(
+        "menuButton"
+    ).addEventListener(
+        "click",
+        function () {
+
+            document.getElementById(
+                "sidebar"
+            ).classList.toggle(
+                "open"
+            );
+        }
+    );
+
+
+    // =====================================================
+    // HELPERS
+    // =====================================================
+
+    function formatNumber(
+        value
+    ) {
+
+        return new Intl.NumberFormat(
+            "en-IN"
+        ).format(
+            Number(
+                value ||
+                0
+            )
+        );
+    }
+
+
+    function formatDateTime(
+        value
+    ) {
+
+        if (!value) {
+
+            return "—";
+        }
+
+
+        const date =
+            new Date(
+                value
+            );
+
+
+        if (
+            Number.isNaN(
+                date.getTime()
+            )
+        ) {
+
+            return "—";
+        }
+
+
+        return date.toLocaleString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        );
+    }
+
+
+    function formatLabel(
+        value
+    ) {
+
+        return String(
+            value ||
+            ""
+        )
+            .replace(
+                /_/g,
+                " "
+            )
+            .replace(
+                /\b\w/g,
+                char =>
+                    char.toUpperCase()
+            );
+    }
+
+
+    function getPriorityBadge(
+        priority
+    ) {
+
+        const value =
+            String(
+                priority ||
+                "medium"
+            ).toLowerCase();
+
+
+        if (
+            value ===
+            "critical"
+        ) {
+
+            return `
+                <span class="badge badge-warning">
+                    Critical
+                </span>
+            `;
+        }
+
+
+        if (
+            value ===
+            "high"
+        ) {
+
+            return `
+                <span class="badge badge-warning">
+                    High
+                </span>
+            `;
+        }
+
+
+        if (
+            value ===
+            "medium"
+        ) {
+
+            return `
+                <span class="badge badge-neutral">
+                    Medium
+                </span>
+            `;
+        }
+
+
+        return `
+            <span class="badge badge-neutral">
+                Low
+            </span>
+        `;
+    }
+
+
+    function getStatusBadge(
+        status
+    ) {
+
+        const value =
+            String(
+                status ||
+                "open"
+            ).toLowerCase();
+
+
+        if (
+            value ===
+            "resolved" ||
+            value ===
+            "closed"
+        ) {
+
+            return `
+                <span class="badge badge-success">
+                    ${escapeHtml(
+                        formatLabel(
+                            value
+                        )
+                    )}
+                </span>
+            `;
+        }
+
+
+        if (
+            value ===
+            "in_review"
+        ) {
+
+            return `
+                <span class="badge badge-neutral">
+                    In Review
+                </span>
+            `;
+        }
+
+
+        return `
+            <span class="badge badge-warning">
+                Open
+            </span>
+        `;
+    }
+
+
+    function truncate(
+        text,
+        length
+    ) {
+
+        const value =
+            String(
+                text ||
+                ""
+            );
+
+
+        return value.length <=
+            length
+            ? value
+            : `${value.substring(
+                0,
+                length
+            )}...`;
+    }
+
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(
+            value ||
+            ""
+        )
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+            .replace(
+                /</g,
+                "&lt;"
+            )
+            .replace(
+                />/g,
+                "&gt;"
+            )
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+    }
+
+
+    function escapeJs(
+        value
+    ) {
+
+        return String(
+            value ||
+            ""
+        )
+            .replace(
+                /\\/g,
+                "\\\\"
+            )
+            .replace(
+                /'/g,
+                "\\'"
+            )
+            .replace(
+                /"/g,
+                '\\"'
+            );
+    }
+
+
+    // =====================================================
+    // INITIALIZE
+    // =====================================================
+
+    initializeUser();
+
+
+    Promise.all(
+        [
+            loadTickets(),
+            loadTicketSummary()
+        ]
+    );
+
+</script>
+
+
+</body>
+
+</html>

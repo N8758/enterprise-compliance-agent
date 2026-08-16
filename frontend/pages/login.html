@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Enterprise Compliance Agent Login"
+    >
+
+    <title>Enterprise Compliance Agent | Login</title>
+
+    <link
+        rel="stylesheet"
+        href="../style.css"
+    >
+
+    <style>
+        /* =====================================================
+           REGISTER BUTTON
+        ====================================================== */
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            width: 100%;
+        }
+
+        .auth-buttons .btn {
+            flex: 1;
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .register-button {
+            border: 1px solid #2563eb;
+            background: #ffffff;
+            color: #2563eb;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .register-button:hover {
+            background: #eff6ff;
+        }
+
+        .login-submit-button {
+            flex: 1;
+        }
+
+        @media (max-width: 500px) {
+
+            .auth-buttons {
+                flex-direction: column;
+            }
+
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+
+    <!-- =====================================================
+         LOGIN CONTAINER
+    ====================================================== -->
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <!-- =================================================
+                 BRAND
+            ================================================== -->
+
+            <div class="auth-brand">
+
+                <div class="brand-logo">
+                    EC
+                </div>
+
+                <div>
+
+                    <h1>
+                        Enterprise Compliance Agent
+                    </h1>
+
+                    <p>
+                        AI-powered enterprise knowledge & governance
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 LOGIN HEADER
+            ================================================== -->
+
+            <div class="auth-header">
+
+                <h2>
+                    Welcome back
+                </h2>
+
+                <p>
+                    Sign in to access your enterprise workspace.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 ERROR / SUCCESS MESSAGE
+            ================================================== -->
+
+            <div
+                id="loginMessage"
+                class="form-message hidden"
+                role="alert"
+            ></div>
+
+
+            <!-- =================================================
+                 LOGIN FORM
+            ================================================== -->
+
+            <form
+                id="loginForm"
+                novalidate
+            >
+
+                <!-- =================================================
+                     EMAIL
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@company.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <small
+                        id="emailError"
+                        class="field-error"
+                    ></small>
+
+                </div>
+
+
+                <!-- =================================================
+                     PASSWORD
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <div class="form-label-row">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                    </div>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small
+                        id="passwordError"
+                        class="field-error"
+                    ></small>
+
+                </div>
+
+
+                <!-- =================================================
+                     REMEMBER ME
+                ================================================== -->
+
+                <div class="form-options">
+
+                    <label class="checkbox-label">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        <span>
+                            Remember me
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- =================================================
+                     SIGN IN + REGISTER
+                ================================================== -->
+
+                <div class="auth-buttons">
+
+                    <!-- SIGN IN -->
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="btn btn-primary login-submit-button"
+                    >
+
+                        <span id="loginButtonText">
+                            Sign in
+                        </span>
+
+                        <span
+                            id="loginSpinner"
+                            class="spinner hidden"
+                        ></span>
+
+                    </button>
+
+
+                    <!-- REGISTER -->
+
+                    <a
+                        href="register.html"
+                        class="btn register-button"
+                    >
+                        Register
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <!-- =====================================================
+                 SECURITY INFORMATION
+            ====================================================== -->
+
+            <div class="security-note">
+
+                <div class="security-icon">
+                    🔒
+                </div>
+
+                <div>
+
+                    <strong>
+                        Enterprise security
+                    </strong>
+
+                    <p>
+                        Your session is protected using
+                        JWT authentication and role-based access control.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                 FOOTER
+            ====================================================== -->
+
+            <div class="auth-footer">
+
+                <span>
+                    Enterprise Compliance Agent
+                </span>
+
+                <span>
+                    •
+                </span>
+
+                <span>
+                    AI Governance Platform
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        // =====================================================
+        // API CONFIGURATION
+        // =====================================================
+
+        const API_BASE_URL =
+            localStorage.getItem("apiBaseUrl") ||
+            "http://127.0.0.1:8000";
+
+
+        // =====================================================
+        // DOM ELEMENTS
+        // =====================================================
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const emailInput =
+            document.getElementById("email");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+        const loginButtonText =
+            document.getElementById("loginButtonText");
+
+        const loginSpinner =
+            document.getElementById("loginSpinner");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+        const emailError =
+            document.getElementById("emailError");
+
+        const passwordError =
+            document.getElementById("passwordError");
+
+
+        // =====================================================
+        // SHOW / HIDE PASSWORD
+        // =====================================================
+
+        togglePassword.addEventListener(
+            "click",
+            function () {
+
+                const isPassword =
+                    passwordInput.type === "password";
+
+                passwordInput.type =
+                    isPassword
+                        ? "text"
+                        : "password";
+
+                togglePassword.textContent =
+                    isPassword
+                        ? "Hide"
+                        : "Show";
+
+                togglePassword.setAttribute(
+                    "aria-label",
+                    isPassword
+                        ? "Hide password"
+                        : "Show password"
+                );
+
+            }
+        );
+
+
+        // =====================================================
+        // MESSAGE
+        // =====================================================
+
+        function showMessage(
+            message,
+            type = "error"
+        ) {
+
+            loginMessage.textContent =
+                message;
+
+            loginMessage.className =
+                `form-message ${type}`;
+
+        }
+
+
+        function hideMessage() {
+
+            loginMessage.textContent =
+                "";
+
+            loginMessage.className =
+                "form-message hidden";
+
+        }
+
+
+        // =====================================================
+        // CLEAR FIELD ERRORS
+        // =====================================================
+
+        function clearErrors() {
+
+            emailError.textContent = "";
+
+            passwordError.textContent = "";
+
+            emailInput.classList.remove(
+                "input-error"
+            );
+
+            passwordInput.classList.remove(
+                "input-error"
+            );
+
+        }
+
+
+        // =====================================================
+        // VALIDATE LOGIN
+        // =====================================================
+
+        function validateForm() {
+
+            clearErrors();
+
+            let valid = true;
+
+            const email =
+                emailInput.value.trim();
+
+            const password =
+                passwordInput.value;
+
+
+            // EMAIL
+
+            if (!email) {
+
+                emailError.textContent =
+                    "Email address is required.";
+
+                emailInput.classList.add(
+                    "input-error"
+                );
+
+                valid = false;
+
+            } else if (
+                !email.includes("@")
+            ) {
+
+                emailError.textContent =
+                    "Enter a valid email address.";
+
+                emailInput.classList.add(
+                    "input-error"
+                );
+
+                valid = false;
+
+            }
+
+
+            // PASSWORD
+
+            if (!password) {
+
+                passwordError.textContent =
+                    "Password is required.";
+
+                passwordInput.classList.add(
+                    "input-error"
+                );
+
+                valid = false;
+
+            } else if (
+                password.length < 8
+            ) {
+
+                passwordError.textContent =
+                    "Password must contain at least 8 characters.";
+
+                passwordInput.classList.add(
+                    "input-error"
+                );
+
+                valid = false;
+
+            }
+
+            return valid;
+
+        }
+
+
+        // =====================================================
+        // LOADING STATE
+        // =====================================================
+
+        function setLoading(loading) {
+
+            loginButton.disabled =
+                loading;
+
+            loginSpinner.classList.toggle(
+                "hidden",
+                !loading
+            );
+
+            loginButtonText.textContent =
+                loading
+                    ? "Signing in..."
+                    : "Sign in";
+
+        }
+
+
+        // =====================================================
+        // LOGIN
+        // =====================================================
+
+        loginForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                hideMessage();
+
+                if (!validateForm()) {
+                    return;
+                }
+
+
+                const email =
+                    emailInput.value.trim();
+
+                const password =
+                    passwordInput.value;
+
+
+                setLoading(true);
+
+
+                try {
+
+                    // =================================================
+                    // API REQUEST
+                    // =================================================
+
+                    const response =
+                        await fetch(
+                            `${API_BASE_URL}/auth/login`,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    email: email,
+                                    password: password
+                                })
+                            }
+                        );
+
+
+                    // =================================================
+                    // READ RESPONSE
+                    // =================================================
+
+                    const data =
+                        await response.json();
+
+
+                    // =================================================
+                    // ERROR
+                    // =================================================
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            data.detail ||
+                            data.message ||
+                            "Invalid email or password."
+                        );
+
+                    }
+
+
+                    // =================================================
+                    // GET TOKEN
+                    // =================================================
+
+                    const token =
+                        data.access_token;
+
+                    const user =
+                        data.user || null;
+
+
+                    if (!token) {
+
+                        throw new Error(
+                            "Login succeeded but no access token was returned."
+                        );
+
+                    }
+
+
+                    // =================================================
+                    // REMEMBER ME
+                    // =================================================
+
+                    const remember =
+                        document.getElementById(
+                            "rememberMe"
+                        ).checked;
+
+
+                    if (remember) {
+
+                        localStorage.setItem(
+                            "access_token",
+                            token
+                        );
+
+                        if (user) {
+
+                            localStorage.setItem(
+                                "user",
+                                JSON.stringify(user)
+                            );
+
+                        }
+
+                    } else {
+
+                        sessionStorage.setItem(
+                            "access_token",
+                            token
+                        );
+
+                        if (user) {
+
+                            sessionStorage.setItem(
+                                "user",
+                                JSON.stringify(user)
+                            );
+
+                        }
+
+                    }
+
+
+                    // =================================================
+                    // SUCCESS
+                    // =================================================
+
+                    showMessage(
+                        "Login successful. Redirecting...",
+                        "success"
+                    );
+
+
+                    // =================================================
+                    // REDIRECT
+                    // =================================================
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "./dashboard.html";
+
+                        },
+                        500
+                    );
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Login error:",
+                        error
+                    );
+
+                    showMessage(
+                        error.message ||
+                        "Unable to sign in. Please try again.",
+                        "error"
+                    );
+
+                } finally {
+
+                    setLoading(false);
+
+                }
+
+            }
+        );
+
+
+        // =====================================================
+        // AUTO FOCUS
+        // =====================================================
+
+        emailInput.focus();
+
+
+        // =====================================================
+        // ALREADY LOGGED IN
+        // =====================================================
+
+        const existingToken =
+            localStorage.getItem(
+                "access_token"
+            ) ||
+            sessionStorage.getItem(
+                "access_token"
+            );
+
+
+        if (existingToken) {
+
+            window.location.href =
+                "./dashboard.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

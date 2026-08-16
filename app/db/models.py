@@ -1,7 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from sqlalchemy import (
     BigInteger,
@@ -10,26 +10,128 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    JSON,
     Numeric,
     String,
     Text,
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
+from sqlalchemy.engine import Dialect
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.types import TypeDecorator
 
 from app.db.base import Base
 
+
+# ============================================================
+# DATABASE COMPATIBILITY TYPES
+# ============================================================
+
+
+class JSONBCompat(TypeDecorator):
+    """
+    PostgreSQL:
+        Uses JSONB.
+
+    SQLite:
+        Uses standard JSON.
+
+    This allows the same ORM models to work with both
+    PostgreSQL in production and SQLite during tests.
+    """
+
+    impl = JSON
+    cache_ok = True
+
+    def load_dialect_impl(
+        self,
+        dialect: Dialect,
+    ):
+        if dialect.name == "postgresql":
+            from sqlalchemy.dialects.postgresql import JSONB
+
+            return dialect.type_descriptor(
+                JSONB()
+            )
+
+        return dialect.type_descriptor(
+            JSON()
+        )
+
+
+class UUIDCompat(TypeDecorator):
+    """
+    PostgreSQL:
+        Uses native UUID.
+
+    SQLite:
+        Stores UUID values as CHAR(36).
+
+    Python code still receives UUID objects.
+    """
+
+    impl = String(36)
+    cache_ok = True
+
+    def load_dialect_impl(
+        self,
+        dialect: Dialect,
+    ):
+        if dialect.name == "postgresql":
+            return dialect.type_descriptor(
+                PGUUID(as_uuid=True)
+            )
+
+        return dialect.type_descriptor(
+            String(36)
+        )
+
+    def process_bind_param(
+        self,
+        value,
+        dialect: Dialect,
+    ):
+        if value is None:
+            return None
+
+        if isinstance(value, UUID):
+            return value if dialect.name == "postgresql" else str(value)
+
+        value = UUID(str(value))
+
+        if dialect.name == "postgresql":
+            return value
+
+        return str(value)
+
+    def process_result_value(
+        self,
+        value,
+        dialect: Dialect,
+    ):
+        if value is None:
+            return None
+
+        if isinstance(value, UUID):
+            return value
+
+        return UUID(str(value))
+
+
+# ============================================================
+# USER
+# ============================================================
 
 
 class User(Base):
     __tablename__ = "users"
 
     id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         primary_key=True,
-        server_default=func.gen_random_uuid(),
+        default=uuid4,
     )
 
     username: Mapped[str] = mapped_column(
@@ -97,14 +199,18 @@ class User(Base):
     )
 
 
+# ============================================================
+# DOCUMENT
+# ============================================================
+
 
 class Document(Base):
     __tablename__ = "documents"
 
     id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         primary_key=True,
-        server_default=func.gen_random_uuid(),
+        default=uuid4,
     )
 
     filename: Mapped[str] = mapped_column(
@@ -128,8 +234,11 @@ class Document(Base):
     )
 
     uploaded_by: Mapped[UUID | None] = mapped_column(
-        PGUUID(as_uuid=True),
-        ForeignKey("users.id", ondelete="SET NULL"),
+        UUIDCompat(),
+        ForeignKey(
+            "users.id",
+            ondelete="SET NULL",
+        ),
         nullable=True,
     )
 
@@ -182,18 +291,26 @@ class Document(Base):
     )
 
 
+# ============================================================
+# DOCUMENT CHUNK
+# ============================================================
+
+
 class DocumentChunk(Base):
     __tablename__ = "document_chunks"
 
     id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         primary_key=True,
-        server_default=func.gen_random_uuid(),
+        default=uuid4,
     )
 
     document_id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
-        ForeignKey("documents.id", ondelete="CASCADE"),
+        UUIDCompat(),
+        ForeignKey(
+            "documents.id",
+            ondelete="CASCADE",
+        ),
         nullable=False,
     )
 
@@ -218,12 +335,12 @@ class DocumentChunk(Base):
     )
 
     chunk_metadata: Mapped[dict[str, Any]] = mapped_column(
-    "metadata",
-    JSONB,
-    nullable=False,
-    default=dict,
-    server_default="{}",
-)
+        "metadata",
+        JSONBCompat(),
+        nullable=False,
+        default=dict,
+        server_default="{}",
+    )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -244,18 +361,22 @@ class DocumentChunk(Base):
     )
 
 
+# ============================================================
+# AGENT RUN
+# ============================================================
+
 
 class AgentRun(Base):
     __tablename__ = "agent_runs"
 
     id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         primary_key=True,
-        server_default=func.gen_random_uuid(),
+        default=uuid4,
     )
 
     request_id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         nullable=False,
     )
 
@@ -270,14 +391,14 @@ class AgentRun(Base):
     )
 
     input_data: Mapped[dict[str, Any]] = mapped_column(
-        JSONB,
+        JSONBCompat(),
         nullable=False,
         default=dict,
         server_default="{}",
     )
 
     output_data: Mapped[dict[str, Any]] = mapped_column(
-        JSONB,
+        JSONBCompat(),
         nullable=False,
         default=dict,
         server_default="{}",
@@ -325,31 +446,39 @@ class AgentRun(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "status IN ('started', 'completed', 'failed', 'skipped')",
+            "status IN "
+            "('started', 'completed', 'failed', 'skipped')",
             name="check_agent_run_status",
         ),
     )
 
+
+# ============================================================
+# AUDIT LOG
+# ============================================================
 
 
 class AuditLog(Base):
     __tablename__ = "audit_logs"
 
     id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         primary_key=True,
-        server_default=func.gen_random_uuid(),
+        default=uuid4,
     )
 
     request_id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         unique=True,
         nullable=False,
     )
 
     user_id: Mapped[UUID | None] = mapped_column(
-        PGUUID(as_uuid=True),
-        ForeignKey("users.id", ondelete="SET NULL"),
+        UUIDCompat(),
+        ForeignKey(
+            "users.id",
+            ondelete="SET NULL",
+        ),
         nullable=True,
     )
 
@@ -359,21 +488,21 @@ class AuditLog(Base):
     )
 
     agents_run: Mapped[list[Any]] = mapped_column(
-        JSONB,
+        JSONBCompat(),
         nullable=False,
         default=list,
         server_default="[]",
     )
 
     retrieved_sources: Mapped[list[Any]] = mapped_column(
-        JSONB,
+        JSONBCompat(),
         nullable=False,
         default=list,
         server_default="[]",
     )
 
     compliance_flags: Mapped[list[Any]] = mapped_column(
-        JSONB,
+        JSONBCompat(),
         nullable=False,
         default=list,
         server_default="[]",
@@ -442,19 +571,22 @@ class AuditLog(Base):
     )
 
 
+# ============================================================
+# TICKET
+# ============================================================
 
 
 class Ticket(Base):
     __tablename__ = "tickets"
 
     id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         primary_key=True,
-        server_default=func.gen_random_uuid(),
+        default=uuid4,
     )
 
     request_id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True),
+        UUIDCompat(),
         nullable=False,
     )
 
@@ -476,7 +608,7 @@ class Ticket(Base):
     )
 
     compliance_flags: Mapped[list[Any]] = mapped_column(
-        JSONB,
+        JSONBCompat(),
         nullable=False,
         default=list,
         server_default="[]",
@@ -490,8 +622,11 @@ class Ticket(Base):
     )
 
     assigned_to: Mapped[UUID | None] = mapped_column(
-        PGUUID(as_uuid=True),
-        ForeignKey("users.id", ondelete="SET NULL"),
+        UUIDCompat(),
+        ForeignKey(
+            "users.id",
+            ondelete="SET NULL",
+        ),
         nullable=True,
     )
 
@@ -524,7 +659,8 @@ class Ticket(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "priority IN ('low', 'medium', 'high', 'critical')",
+            "priority IN "
+            "('low', 'medium', 'high', 'critical')",
             name="check_ticket_priority",
         ),
         CheckConstraint(
